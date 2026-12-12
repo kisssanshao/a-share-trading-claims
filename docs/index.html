@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A 股交易主张检验 · 205 项说法的检验清单</title>
+  <meta name="description" content="205 项 A 股交易说法，83 项用数据检验，没有一项被判为「成立」。可按类别、检验方式和结论筛选，每一项写规则要点、检验方式、结果和结论。">
+  <meta property="og:title" content="A 股交易主张检验">
+  <meta property="og:description" content="205 项 A 股交易说法，83 项用数据检验，没有一项被判为「成立」。可筛选、可搜索的完整清单。">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23257de0'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E验%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">A 股交易主张检验 <small>AI 辅助研究</small></a>
+      <nav class="nav" aria-label="仓库文档">
+        <a href="https://github.com/kisssanshao/a-share-trading-claims">GitHub</a>
+        <a href="https://github.com/kisssanshao/a-share-trading-claims/blob/main/01-selected-tests.md">精选检验</a>
+        <a href="https://github.com/kisssanshao/a-share-trading-claims/blob/main/02-case-tail-overnight.md">完整案例</a>
+        <a href="https://github.com/kisssanshao/a-share-trading-claims/blob/main/03-methodology.md">检验方法</a>
+        <a href="https://github.com/kisssanshao/a-share-trading-claims/blob/main/04-full-catalog.md">完整清单</a>
+        <a href="https://github.com/kisssanshao/a-share-trading-claims/blob/main/README_EN.md">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1><span data-stat="total">205</span> 项 A 股交易说法，<span data-stat="tested">83</span> 项用数据检验，没有一项被判为「成立」。</h1>
+      <p>说法来自 2026 年 6 月到 10 月看到的一百多条短视频，加上课程、论坛帖子、经典方法和我自己的想法。每一项怎么检验、结果如何、证据有哪些局限，都在下面的清单里，可以按类别、检验方式和结论筛选，也可以全文搜索。</p>
+      <p class="disclaimer">回测结果只代表所用数据和口径下的结论，不代表未来，不是个人盈利，也不构成投资建议。资料截至 2026-10。</p>
+    </section>
+
+    <section class="stats" aria-label="总览">
+      <div class="stat"><div class="label">说法</div><div class="value" id="stat-total">205</div><div class="note">分 16 类，另有两个附录</div></div>
+      <div class="stat"><div class="label">用数据检验</div><div class="value" id="stat-tested">83</div><div class="note">回测、因子统计或描述统计</div></div>
+      <div class="stat"><div class="label">判为「成立」</div><div class="value" id="stat-pass">0</div><div class="note">83 项里没有一项</div></div>
+      <div class="stat"><div class="label">不成立</div><div class="value" id="stat-fail">55</div><div class="note">扣费、去偏差或对照后不赚钱</div></div>
+      <div class="stat"><div class="label">证据不足</div><div class="value" id="stat-weak">21</div><div class="note">样本太少或没过预定门槛</div></div>
+    </section>
+
+    <section class="card">
+      <h2><span data-stat="total">205</span> 项是怎么检验的</h2>
+      <p class="sub">点图例可以只看那一类。</p>
+      <div class="segbar" id="segbar" role="img" aria-label="205 项按检验方式分三段"></div>
+      <div class="legend" id="seg-legend"></div>
+    </section>
+
+    <section class="card chart" id="chart-card">
+      <h2><span data-stat="tested">83</span> 项用数据检验的说法，结论怎么分</h2>
+      <p class="sub">点一条就只看那些条目。</p>
+      <div class="bars" id="verdict-bars"></div>
+      <div class="tooltip" id="tooltip" aria-hidden="true"></div>
+      <details class="table-view">
+        <summary>用表格看</summary>
+        <table id="verdict-table"><caption class="sr-only">用数据检验的说法按结论计数</caption></table>
+      </details>
+      <p class="hint">这 83 项里有的只做了因子统计或描述统计，不全是完整回测。结论怎么分，见<a href="https://github.com/kisssanshao/a-share-trading-claims/blob/main/03-methodology.md#结论怎么分">检验方法</a>。</p>
+    </section>
+
+    <section class="filters" aria-label="筛选">
+      <div class="row">
+        <input type="search" id="q" placeholder="搜名称、规则、结果、结论…" aria-label="全文搜索" autocomplete="off">
+        <select id="f-cat" aria-label="类别"><option value="">全部类别</option></select>
+        <select id="f-how" aria-label="检验方式"><option value="">全部检验方式</option></select>
+        <select id="f-verdict" aria-label="结论"><option value="">全部结论</option></select>
+        <label class="check"><input type="checkbox" id="f-featured"> 只看精选 7 项</label>
+        <button type="button" id="f-reset">清除</button>
+      </div>
+      <div class="meta">
+        <span id="count" aria-live="polite"></span>
+        <span class="actions"><button type="button" id="expand-all">全部展开</button><button type="button" id="collapse-all">全部收起</button></span>
+      </div>
+    </section>
+
+    <section id="list" aria-label="完整清单"></section>
+
+    <noscript>
+      <p class="empty">这一页需要 JavaScript 才能筛选。不开也可以直接看
+        <a href="https://github.com/kisssanshao/a-share-trading-claims/blob/main/04-full-catalog.md">完整清单</a>
+        或下载 <a href="https://github.com/kisssanshao/a-share-trading-claims/blob/main/data/claims.csv">CSV</a>。</p>
+    </noscript>
+  </main>
+
+  <footer class="wrap">
+    <p>名称沿用原来的叫法；规则是我们整理出来的理解，不一定完全等于原作者本意。仓库只放方法和结果，不包含个人账户、持仓，也不推荐任何股票。</p>
+    <p>代码和原始数据没有公开，原因见<a href="https://github.com/kisssanshao/a-share-trading-claims/blob/main/03-methodology.md#数据说明">数据说明</a>。页面数据来自 <a href="https://github.com/kisssanshao/a-share-trading-claims/blob/main/data/claims.csv">data/claims.csv</a>，由 scripts/build_site_data.py 生成。</p>
+    <p>许可 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">CC BY 4.0</a>，转载或改编请注明出处。<a href="https://github.com/kisssanshao/a-share-trading-claims/blob/main/CHANGELOG.md">更新记录</a></p>
+  </footer>
+
+  <script src="data/claims.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -4,6 +4,8 @@
 
 The detailed documents are in Chinese; this page summarizes them. 中文版：[README.md](README.md)
 
+**Online version:** [kisssanshao.github.io/a-share-trading-claims](https://kisssanshao.github.io/a-share-trading-claims/) lets you filter all 205 claims by category, test method and verdict, with full-text search (interface in Chinese).
+
 > Backtest results hold only for the data and assumptions used. They do not predict the future, are not personal trading profits, and are not investment advice.
 
 ![Verdicts for the 83 claims tested with data: validated 0, failed 55, inconclusive 21, still watching 5, set as a trading rule 1, benchmark 1](figures/verdicts-en.svg)

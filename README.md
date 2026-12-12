@@ -4,6 +4,8 @@
 
 **English:** 205 popular A-share trading claims; 83 tested with data; none validated. See the [English version](README_EN.md).
 
+**网页版：** [kisssanshao.github.io/a-share-trading-claims](https://kisssanshao.github.io/a-share-trading-claims/) 可以按类别、检验方式和结论筛选全部 205 项，也能全文搜索。
+
 > 回测结果只代表所用数据和口径下的结论，不代表未来，不是个人盈利，也不构成投资建议。
 
 ![83 项用数据检验的说法的结论分布：成立 0，不成立 55，证据不足 21，仍在观察 5，定为交易规则 1，对照基准 1](figures/verdicts.svg)
@@ -57,6 +59,8 @@
 ├── 03-methodology.md           检验方法：步骤、结论怎么分、数据说明、名词解释
 ├── 04-full-catalog.md          完整清单：全部 205 项，按 16 类列出，另有两个附录
 ├── data/claims.csv             完整清单的表格版，可以按类别、检验方式和结论筛选
+├── docs/                       网页版（GitHub Pages）：可筛选、可搜索的完整清单
+├── scripts/build_site_data.py  从 data/claims.csv 生成网页数据 docs/data/claims.js
 ├── figures/                    图（中文、英文各一套）
 ├── CHANGELOG.md                更新记录
 └── LICENSE                     CC BY 4.0 许可
