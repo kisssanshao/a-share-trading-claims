@@ -404,12 +404,13 @@
     var Q = D.queue || [];
     var qList = byId('queue-list'), qIntro = byId('queue-intro');
     if (!qList) return;
-    byId('queue-count').textContent = Q.length + ' 项，不计入上面的 ' + rows.length + ' 项';
+    var nDone = Q.filter(function (q) { return q.status !== '待检验'; }).length;
+    byId('queue-count').textContent = Q.length + ' 项' + (nDone ? '，已测 ' + nDone + ' 项' : '') + '，不计入上面的 ' + rows.length + ' 项';
     if (!Q.length) { byId('queue').hidden = true; return; }
     var src = D.queue_source || {};
-    qIntro.appendChild(document.createTextNode('还没检验、准备检验的说法。这一批是从公开仓库 '));
+    qIntro.appendChild(document.createTextNode('准备检验的说法。这一批是从公开仓库 '));
     qIntro.appendChild(link('trading-mastery', src.repo || '#', true));
-    qIntro.appendChild(document.createTextNode(' 的游资笔记里摘出的带数字的规则，用自己的话重写；「出处」只说明规则出现在哪份笔记里，不代表游资本人原话。测完会移进上面的清单并给出结论。完整说明见 '));
+    qIntro.appendChild(document.createTextNode(' 的游资笔记里摘出的带数字的规则，用自己的话重写；「出处」只说明规则出现在哪份笔记里，不代表游资本人原话。测完的写上结果和结论，先留在这里，攒够一批再并入上面的清单。完整说明见 '));
     qIntro.appendChild(link('05-queue.md', BLOB + '05-queue.md', true));
     qIntro.appendChild(document.createTextNode('。'));
     Q.forEach(function (q) {
@@ -420,12 +421,12 @@
       s.appendChild(el('span', 'cname', q.name));
       var tags = el('span', 'tags');
       tags.appendChild(el('span', 'tag', q.topic));
-      tags.appendChild(el('span', 'tag v-queue', q.status));
+      tags.appendChild(el('span', 'tag ' + (q.status === '待检验' ? 'v-queue' : (q.status.indexOf('不成立') >= 0 ? 'v-fail' : 'v-weak')), q.status));
       s.appendChild(tags);
       s.appendChild(el('span', 'chev', '›'));
       d.appendChild(s);
       var body = el('div', 'body'), dl = el('dl');
-      [['规则要点', q.rule], ['出处', q.source], ['已有条目', q.relation], ['计划检验', q.plan]].forEach(function (p) {
+      [['规则要点', q.rule], ['出处', q.source], ['已有条目', q.relation], ['计划检验', q.plan]].concat(q.result ? [['检验结果', q.result]] : []).forEach(function (p) {
         dl.appendChild(el('dt', null, p[0]));
         dl.appendChild(el('dd', null, p[1] || '—'));
       });

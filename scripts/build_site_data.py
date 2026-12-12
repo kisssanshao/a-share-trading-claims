@@ -17,9 +17,9 @@ SRC = ROOT / "data" / "claims.csv"
 OUT = ROOT / "docs" / "data" / "claims.js"
 QUEUE_SRC = ROOT / "data" / "queue.csv"
 QUEUE_MD = ROOT / "05-queue.md"
-QUEUE_COLUMNS = ["编号", "主题", "名称", "规则要点", "出处", "和已有条目的关系", "计划检验方式", "状态"]
+QUEUE_COLUMNS = ["编号", "主题", "名称", "规则要点", "出处", "和已有条目的关系", "计划检验方式", "状态", "检验结果"]
 QUEUE_FIELD = {"编号": "id", "主题": "topic", "名称": "name", "规则要点": "rule", "出处": "source",
-               "和已有条目的关系": "relation", "计划检验方式": "plan", "状态": "status"}
+               "和已有条目的关系": "relation", "计划检验方式": "plan", "状态": "status", "检验结果": "result"}
 QUEUE_SOURCE_REPO = "https://github.com/zhouqinglong520/trading-mastery"
 QUEUE_SOURCE_COMMIT = "4089154"
 
@@ -133,7 +133,7 @@ def write_queue_md(queue):
     lines = [
         "# 待检验队列",
         "",
-        f"这里放还没检验、准备检验的说法，共 {len(queue)} 项，**不计入**完整清单的 205 项，也还没有结论。",
+        f"这里放准备检验的说法，共 {len(queue)} 项，其中 {sum(q['status'] != '待检验' for q in queue)} 项已测。队列**不计入**完整清单的 205 项。",
         "",
         f"这一批来自公开仓库 [trading-mastery]({QUEUE_SOURCE_REPO})（提交 `{QUEUE_SOURCE_COMMIT}`，2026-12-12 读取）。"
         "那个仓库把 20 多位游资的资料整理成学习笔记、研读报告和交易体系汇总稿，这些笔记多数是二次整理。"
@@ -141,13 +141,13 @@ def write_queue_md(queue):
         "原始资料和笔记全文没有转载。",
         "",
         "「和已有条目的关系」里的编号对应[完整清单](04-full-catalog.md)。已经测过同类说法的，会先拿已有结果对照，再决定要不要单独测。"
-        "测完的条目会移进完整清单，按[检验方法](03-methodology.md)给结论。表格版见 [data/queue.csv](data/queue.csv)。",
+        "测完的条目按[检验方法](03-methodology.md)事先定好过关标准再跑，结果和结论写在「检验结果」一栏，先留在队列里，攒够一批再并入完整清单。表格版见 [data/queue.csv](data/queue.csv)。",
         "",
-        "| 编号 | 主题 | 名称 | 规则要点 | 出处 | 和已有条目的关系 | 计划检验方式 | 状态 |",
-        "|---|---|---|---|---|---|---|---|",
+        "| 编号 | 主题 | 名称 | 规则要点 | 出处 | 和已有条目的关系 | 计划检验方式 | 状态 | 检验结果 |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for q in queue:
-        lines.append("| " + " | ".join(cell(q[k]) for k in ["id", "topic", "name", "rule", "source", "relation", "plan", "status"]) + " |")
+        lines.append("| " + " | ".join(cell(q[k]) for k in ["id", "topic", "name", "rule", "source", "relation", "plan", "status", "result"]) + " |")
     lines.append("")
     QUEUE_MD.write_text("\n".join(lines), encoding="utf-8")
 
