@@ -58,9 +58,11 @@
 ├── 02-case-tail-overnight.md   案例：尾盘隔夜 7 步的完整检验过程
 ├── 03-methodology.md           检验方法：步骤、结论怎么分、数据说明、名词解释
 ├── 04-full-catalog.md          完整清单：全部 205 项，按 16 类列出，另有两个附录
+├── 05-queue.md                 待检验队列：还没测的说法，不计入 205 项（目前 28 项，来自游资笔记里的数字规则）
 ├── data/claims.csv             完整清单的表格版，可以按类别、检验方式和结论筛选
+├── data/queue.csv              待检验队列的表格版
 ├── docs/                       网页版（GitHub Pages）：可筛选、可搜索的完整清单
-├── scripts/build_site_data.py  从 data/claims.csv 生成网页数据 docs/data/claims.js
+├── scripts/build_site_data.py  从两个 CSV 生成网页数据 docs/data/claims.js 和 05-queue.md
 ├── figures/                    图（中文、英文各一套）
 ├── CHANGELOG.md                更新记录
 └── LICENSE                     CC BY 4.0 许可

@@ -138,6 +138,13 @@ a:hover { text-decoration: underline; }
 mark { background: color-mix(in srgb, var(--warning) 45%, var(--surface)); color: inherit; padding: 0 1px; border-radius: 2px; }
 .empty { padding: 40px 0; text-align: center; color: var(--ink-2); }
 
+/* 待检验队列 */
+.queue { margin-top: 44px; padding-top: 20px; border-top: 2px solid var(--grid); }
+.queue > h2 { font-size: 18px; margin: 0 0 6px; display: flex; align-items: baseline; gap: 10px; }
+.queue > h2 .n { font-size: 13px; color: var(--ink-3); font-weight: 400; }
+.queue .sub { color: var(--ink-2); font-size: 14px; margin: 0 0 14px; max-width: 820px; }
+.tag.v-queue { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--ink); }
+
 footer { margin: 40px auto 30px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--ink-3); }
 footer p { margin: 4px 0; }
 

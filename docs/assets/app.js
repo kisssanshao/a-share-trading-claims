@@ -185,7 +185,7 @@
   function readHash() {
     var h = location.hash.replace(/^#/, '');
     if (!h) return null;
-    if (/^C\d+$/.test(h)) return { open: h };
+    if (/^[CQ]\d+$/.test(h)) return { open: h };
     if (h.indexOf('=') < 0) return null;
     var s = { q: '', cat: '', how: '', verdict: '', featured: false };
     h.split('&').forEach(function (kv) {
@@ -398,6 +398,42 @@
     if (h && h.open) openFromHash(h.open);
     else if (h && h.state) setState(h.state);
   });
+
+  /* ---------- 待检验队列 ---------- */
+  (function renderQueue() {
+    var Q = D.queue || [];
+    var qList = byId('queue-list'), qIntro = byId('queue-intro');
+    if (!qList) return;
+    byId('queue-count').textContent = Q.length + ' 项，不计入上面的 ' + rows.length + ' 项';
+    if (!Q.length) { byId('queue').hidden = true; return; }
+    var src = D.queue_source || {};
+    qIntro.appendChild(document.createTextNode('还没检验、准备检验的说法。这一批是从公开仓库 '));
+    qIntro.appendChild(link('trading-mastery', src.repo || '#', true));
+    qIntro.appendChild(document.createTextNode(' 的游资笔记里摘出的带数字的规则，用自己的话重写；「出处」只说明规则出现在哪份笔记里，不代表游资本人原话。测完会移进上面的清单并给出结论。完整说明见 '));
+    qIntro.appendChild(link('05-queue.md', BLOB + '05-queue.md', true));
+    qIntro.appendChild(document.createTextNode('。'));
+    Q.forEach(function (q) {
+      var d = el('details', 'claim');
+      d.id = q.id;
+      var s = el('summary');
+      s.appendChild(el('span', 'cid', q.id));
+      s.appendChild(el('span', 'cname', q.name));
+      var tags = el('span', 'tags');
+      tags.appendChild(el('span', 'tag', q.topic));
+      tags.appendChild(el('span', 'tag v-queue', q.status));
+      s.appendChild(tags);
+      s.appendChild(el('span', 'chev', '›'));
+      d.appendChild(s);
+      var body = el('div', 'body'), dl = el('dl');
+      [['规则要点', q.rule], ['出处', q.source], ['已有条目', q.relation], ['计划检验', q.plan]].forEach(function (p) {
+        dl.appendChild(el('dt', null, p[0]));
+        dl.appendChild(el('dd', null, p[1] || '—'));
+      });
+      body.appendChild(dl);
+      d.appendChild(body);
+      qList.appendChild(d);
+    });
+  })();
 
   var initial = readHash();
   if (initial && initial.state) {

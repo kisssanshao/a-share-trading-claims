@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""把 data/claims.csv 转成网页用的 docs/data/claims.js。
+"""把 data/claims.csv 和 data/queue.csv 转成网页用的 docs/data/claims.js，并生成 05-queue.md。
 
 用法（在仓库根目录运行）：
     python3 scripts/build_site_data.py
 
-改了 data/claims.csv 之后重新跑一次，把 docs/data/claims.js 一起提交。
+改了任一 CSV 之后重新跑一次，把 docs/data/claims.js 和 05-queue.md 一起提交。
 只用标准库，不依赖第三方包。
 """
 import csv
@@ -15,6 +15,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "data" / "claims.csv"
 OUT = ROOT / "docs" / "data" / "claims.js"
+QUEUE_SRC = ROOT / "data" / "queue.csv"
+QUEUE_MD = ROOT / "05-queue.md"
+QUEUE_COLUMNS = ["编号", "主题", "名称", "规则要点", "出处", "和已有条目的关系", "计划检验方式", "状态"]
+QUEUE_FIELD = {"编号": "id", "主题": "topic", "名称": "name", "规则要点": "rule", "出处": "source",
+               "和已有条目的关系": "relation", "计划检验方式": "plan", "状态": "status"}
+QUEUE_SOURCE_REPO = "https://github.com/zhouqinglong520/trading-mastery"
+QUEUE_SOURCE_COMMIT = "4089154"
 
 COLUMNS = ["编号", "类别", "名称", "规则要点", "检验方式", "检验方式大类", "结果", "结论", "结论类别"]
 FIELD = {  # CSV 列名 -> 网页里用的短键
@@ -88,6 +95,14 @@ def main() -> int:
             print(f"精选项编号在 CSV 里找不到：{k}", file=sys.stderr)
             return 1
 
+    with QUEUE_SRC.open(encoding="utf-8-sig", newline="") as f:
+        qreader = csv.DictReader(f)
+        if qreader.fieldnames != QUEUE_COLUMNS:
+            print(f"queue.csv 列名和预期不一样：{qreader.fieldnames}", file=sys.stderr)
+            return 1
+        queue = [{QUEUE_FIELD[k]: (v or "").strip() for k, v in r.items()} for r in qreader]
+    write_queue_md(queue)
+
     dump = lambda obj: json.dumps(obj, ensure_ascii=False)
     lines = [
         "// 由 scripts/build_site_data.py 从 data/claims.csv 生成，不要手改。",
@@ -98,6 +113,8 @@ def main() -> int:
         f'  "how_order": {dump(HOW_ORDER)},',
         f'  "verdict_order": {dump(verdict_order)},',
         f'  "featured": {dump(featured)},',
+        f'  "queue_source": {dump({"repo": QUEUE_SOURCE_REPO, "commit": QUEUE_SOURCE_COMMIT})},',
+        f'  "queue": {dump(queue)},',
         '  "rows": [',
     ]
     for i, r in enumerate(rows):
@@ -106,8 +123,33 @@ def main() -> int:
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(lines), encoding="utf-8")
-    print(f"写入 {OUT.relative_to(ROOT)}：{len(rows)} 行，{len(categories)} 个类别，{len(featured)} 项精选")
+    print(f"写入 {OUT.relative_to(ROOT)}：{len(rows)} 行，{len(categories)} 个类别，{len(featured)} 项精选，{len(queue)} 项待检验")
     return 0
+
+
+def write_queue_md(queue):
+    def cell(t):
+        return (t or "—").replace("|", "／").replace("\n", " ")
+    lines = [
+        "# 待检验队列",
+        "",
+        f"这里放还没检验、准备检验的说法，共 {len(queue)} 项，**不计入**完整清单的 205 项，也还没有结论。",
+        "",
+        f"这一批来自公开仓库 [trading-mastery]({QUEUE_SOURCE_REPO})（提交 `{QUEUE_SOURCE_COMMIT}`，2026-12-12 读取）。"
+        "那个仓库把 20 多位游资的资料整理成学习笔记、研读报告和交易体系汇总稿，这些笔记多数是二次整理。"
+        "这里只摘其中带明确数字的规则，用自己的话重写；「出处」写的是规则出现在哪份笔记里，不代表游资本人原话。"
+        "原始资料和笔记全文没有转载。",
+        "",
+        "「和已有条目的关系」里的编号对应[完整清单](04-full-catalog.md)。已经测过同类说法的，会先拿已有结果对照，再决定要不要单独测。"
+        "测完的条目会移进完整清单，按[检验方法](03-methodology.md)给结论。表格版见 [data/queue.csv](data/queue.csv)。",
+        "",
+        "| 编号 | 主题 | 名称 | 规则要点 | 出处 | 和已有条目的关系 | 计划检验方式 | 状态 |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for q in queue:
+        lines.append("| " + " | ".join(cell(q[k]) for k in ["id", "topic", "name", "rule", "source", "relation", "plan", "status"]) + " |")
+    lines.append("")
+    QUEUE_MD.write_text("\n".join(lines), encoding="utf-8")
 
 
 if __name__ == "__main__":
